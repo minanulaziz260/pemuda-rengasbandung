@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
+import { HelpFormModal, type HelpFormType } from './components/HelpFormModal';
 import { WhatsAppLink } from './components/WhatsAppLink';
-import { pamfletWhatsappUrl, umkmWhatsappUrl } from './config';
 
 const focusAreas = [
   {
@@ -61,7 +61,7 @@ function Hero() {
   );
 }
 
-function WargaHelp() {
+function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: HTMLButtonElement) => void }) {
   return (
     <section className="help" id="bantuan" aria-labelledby="help-title" data-reveal>
       <div className="section-container">
@@ -84,9 +84,13 @@ function WargaHelp() {
               </ul>
             </div>
             <div className="help-card__action">
-              <WhatsAppLink href={umkmWhatsappUrl} variant="dark">
+              <button
+                type="button"
+                className="ts-button ts-button--dark"
+                onClick={(e) => onOpenForm('umkm', e.currentTarget)}
+              >
                 Kirim Data Usaha
-              </WhatsAppLink>
+              </button>
             </div>
           </article>
 
@@ -100,9 +104,13 @@ function WargaHelp() {
               </p>
             </div>
             <div className="help-card__action">
-              <WhatsAppLink href={pamfletWhatsappUrl} variant="light">
+              <button
+                type="button"
+                className="ts-button ts-button--light"
+                onClick={(e) => onOpenForm('pamflet', e.currentTarget)}
+              >
                 Kirim Detail Jualan
-              </WhatsAppLink>
+              </button>
             </div>
           </article>
         </div>
@@ -205,6 +213,19 @@ function Footer() {
 }
 
 export default function App() {
+  const [activeForm, setActiveForm] = useState<HelpFormType | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  function openForm(type: HelpFormType, trigger: HTMLButtonElement) {
+    lastTriggerRef.current = trigger;
+    setActiveForm(type);
+  }
+
+  function closeForm() {
+    setActiveForm(null);
+    window.setTimeout(() => lastTriggerRef.current?.focus(), 20);
+  }
+
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
     if (!('IntersectionObserver' in window)) {
@@ -231,12 +252,13 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <WargaHelp />
+        <WargaHelp onOpenForm={openForm} />
         <About />
         <Focus />
         <Collaboration />
       </main>
       <Footer />
+      <HelpFormModal type={activeForm} onClose={closeForm} />
     </>
   );
 }
