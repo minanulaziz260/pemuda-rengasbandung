@@ -277,6 +277,32 @@ export default function App() {
     window.localStorage.setItem('pr-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const selector = '.ui-btn, .method-tab, .filter-pill, .theme-toggle-btn, .bank-code-chip';
+
+    function handlePointerDown(event: PointerEvent) {
+      if (reduced.matches) return;
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(selector);
+      if (!target || target.hasAttribute('disabled')) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.35;
+      const ripple = document.createElement('span');
+      ripple.className = 'btn-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+      target.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, []);
+
   const showToast = useCallback((message: string) => {
     setToast(message);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
