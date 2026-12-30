@@ -1189,6 +1189,7 @@ body.dark-mode .form-error {
 }
 
 .donation-steps ol {
+  list-style: decimal;
   margin: 0;
   padding-left: 18px;
   display: flex;
@@ -1302,5 +1303,16 @@ body.dark-mode .form-error {
 
   .umkm-search {
     max-width: 100%;
+  }
+
+  .method-tabs-wrap {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .method-tab {
+    padding: 8px 6px;
+    gap: 5px;
+    font-size: 12.5px;
   }
 }
