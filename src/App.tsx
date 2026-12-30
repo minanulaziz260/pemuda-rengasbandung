@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
 import { Header } from './components/Header';
 import { WhatsAppLink } from './components/WhatsAppLink';
+import { pamfletWhatsappUrl, umkmWhatsappUrl } from './config';
 
 const focusAreas = [
   { number: '01', title: 'Cerita lokal', description: 'Mengabadikan cerita dan kehidupan masyarakat melalui dokumentasi visual.', note: 'KEHIDUPAN · ORANG · CERITA' },
@@ -34,6 +35,45 @@ function Hero() {
         </div>
       </div>
       <div className="hero__bottomline"><span>DESA RENGASBANDUNG · KEC. JATIBARANG · BREBES</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
+    </section>
+  );
+}
+
+function WargaHelp() {
+  return (
+    <section className="help section-wrap" id="bantuan" aria-labelledby="help-title">
+      <div className="help__header">
+        <h2 id="help-title">Bantuan untuk Warga</h2>
+      </div>
+      <div className="help-grid">
+        <article className="help-card">
+          <div className="help-card__body">
+            <h3>PEMUDA RENGASBANDUNG Bantu UMKM</h3>
+            <p>Punya usaha? Biar kami bantu kenalkan. Kirimkan lewat DM:</p>
+            <ul className="help-card__list">
+              <li>Nama usaha</li>
+              <li>Beberapa foto atau video (footage)</li>
+              <li>Alamat UMKM</li>
+            </ul>
+          </div>
+          <div className="help-card__action">
+            <WhatsAppLink href={umkmWhatsappUrl}>Kirim Data Usaha</WhatsAppLink>
+          </div>
+        </article>
+        <article className="help-card">
+          <div className="help-card__body">
+            <span className="help-card__label">Khusus Warga Rengasbandung</span>
+            <h3>PEMUDA RENGASBANDUNG Bantu Edit Pamflet Jualan</h3>
+            <p>
+              Mau jualanmu punya pamflet? Kirimkan detail jualannya lewat DM:
+              nama produk, harga, foto produk, dan nomor yang bisa dihubungi.
+            </p>
+          </div>
+          <div className="help-card__action">
+            <WhatsAppLink href={pamfletWhatsappUrl}>Kirim Detail Jualan</WhatsAppLink>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }
@@ -88,5 +128,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Header /><main><Hero /><About /><Focus /><Collaboration /></main><Footer /></>;
+  return <><Header /><main><Hero /><WargaHelp /><About /><Focus /><Collaboration /></main><Footer /></>;
 }

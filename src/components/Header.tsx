@@ -11,6 +11,7 @@ export function Header() {
         <span className="wordmark__name">PEMUDA<br />RENGASBANDUNG</span>
       </a>
       <nav className={`navigation ${menuOpen ? 'navigation--open' : ''}`} aria-label="Navigasi utama">
+        <a href="#bantuan" onClick={() => setMenuOpen(false)}>Bantuan</a>
         <a href="#tentang" onClick={() => setMenuOpen(false)}>Tentang</a>
         <a href="#fokus" onClick={() => setMenuOpen(false)}>Fokus Kami</a>
         <a href="#kolaborasi" onClick={() => setMenuOpen(false)}>Kolaborasi</a>
