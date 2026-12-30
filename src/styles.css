@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f6f4ee;
+  --paper: #f4f0e6;
+  --paper-deep: #eae3d2;
   --surface: #ffffff;
-  --surface-tint: #ece9e0;
-  --ink: #141413;
-  --ink-soft: #4a4944;
-  --ink-on-dark: #f6f4ee;
-  --ink-on-dark-soft: #c8c5bc;
-  --line: #dad6cb;
-  --accent: #a84208;
-  --side: clamp(1.25rem, 5vw, 5.5rem);
-  --display: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --ink: #111110;
+  --ink-soft: #43413c;
+  --forest: #18241d;
+  --terracotta: #a6320c;
+  --terracotta-bright: #d94e1f;
+  --amber-on-dark: #ff9b6a;
+  --ink-on-dark: #f4f0e6;
+  --ink-on-dark-soft: #d2cdc2;
+  --line: #d7cfbe;
+  --side: clamp(1.25rem, 5vw, 5rem);
+  --display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
   --body: 'DM Sans', system-ui, sans-serif;
   font-family: var(--body);
   color: var(--ink);
@@ -53,21 +56,39 @@ button {
 
 a[href]:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--terracotta-bright);
   outline-offset: 3px;
 }
 
-/* Balanced centered navigation (Taste Skill stencil pattern) */
+.section-container {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+/* Scroll reveal (MOTION 2, disabled under prefers-reduced-motion) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Balanced centered navigation */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: var(--paper);
+  z-index: 30;
+  background: rgba(244, 240, 230, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 
 .menu-bar {
-  max-width: 1400px;
+  max-width: 1360px;
   margin-inline: auto;
   padding: 0 var(--side);
   height: 76px;
@@ -82,7 +103,7 @@ button:focus-visible {
   align-items: center;
   gap: 2rem;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-soft);
 }
 
@@ -96,11 +117,12 @@ button:focus-visible {
 
 .menu-group a {
   padding-block: 6px;
+  position: relative;
   transition: color 180ms ease;
 }
 
 .menu-group a:hover {
-  color: var(--ink);
+  color: var(--terracotta);
 }
 
 .brand-center {
@@ -120,9 +142,9 @@ button:focus-visible {
 
 .brand-center__name {
   font-family: var(--display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -133,96 +155,136 @@ button:focus-visible {
   display: none;
 }
 
-/* Taste Skill 2.6 Stencil Opening */
-.ts-stencil {
-  max-width: 1400px;
+/* Broadside Hero */
+.hero-broadside {
+  padding: clamp(2.25rem, 5vw, 4.75rem) var(--side) clamp(3.25rem, 6vw, 5.5rem);
+}
+
+.hero-broadside__grid {
+  max-width: 1360px;
   margin-inline: auto;
   display: grid;
-  isolation: isolate;
-  padding: clamp(2.5rem, 5.5vw, 5.5rem) var(--side) clamp(3.5rem, 6.5vw, 6rem);
-  gap: clamp(1.25rem, 2.2vw, 2.5rem) clamp(2rem, 4.5vw, 5rem);
-  align-items: center;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  grid-template-rows: auto auto auto;
-  grid-template-areas:
-    "title work"
-    "context work"
-    "action work";
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
 }
 
-.ts-stencil > * {
+.hero-broadside__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.hero-place {
   margin: 0;
-  min-inline-size: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: -0.01em;
 }
 
-.ts-stencil > .title {
-  grid-area: title;
+.hero-title {
+  margin: 0;
   font-family: var(--display);
-  font-size: clamp(2rem, 4.25vw, 4.1rem);
-  font-weight: 700;
+  font-size: clamp(2.25rem, 4.8vw, 4.6rem);
+  font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.04;
+  line-height: 1.02;
   text-wrap: balance;
   overflow-wrap: anywhere;
   color: var(--ink);
-  align-self: end;
 }
 
-.ts-stencil > .work {
-  grid-area: work;
+.hero-title span {
+  color: var(--terracotta);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 0.5rem;
 }
 
-.stencil-plate {
+.hero-secondary {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--terracotta);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.hero-secondary:hover {
+  color: var(--terracotta);
+}
+
+/* Bold Dark Ink Poster Stage */
+.hero-poster {
+  background: var(--ink);
+  color: var(--ink-on-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 480px;
-  aspect-ratio: 1 / 1;
-  background: var(--surface-tint);
+  max-width: 500px;
+  justify-self: end;
+}
+
+.hero-poster__stage {
+  aspect-ratio: 4 / 3.9;
   display: grid;
   place-items: center;
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2rem, 4.5vw, 3.75rem);
+  background: radial-gradient(circle at 75% 20%, #272521 0%, var(--ink) 70%);
 }
 
-.stencil-plate__mark {
-  width: 78%;
-  height: auto;
-  max-height: 100%;
+.hero-poster__mark {
+  height: 100%;
+  width: auto;
+  max-height: 310px;
   object-fit: contain;
   display: block;
 }
 
-.ts-stencil > .context {
-  grid-area: context;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  max-inline-size: 44ch;
-  overflow-wrap: anywhere;
+.hero-poster__bar {
+  background: var(--terracotta);
+  color: #ffffff;
+  padding: 0.9rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
-.ts-stencil > .action {
-  grid-area: action;
-  justify-self: start;
-  align-self: start;
-}
-
-/* Taste Skill .ts-button */
+/* Buttons */
 .ts-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  isolation: isolate;
   min-inline-size: 2.75rem;
-  min-block-size: 3.125rem;
-  padding: 0.78rem 1.5rem;
-  border-radius: 6px;
+  min-block-size: 3.2rem;
+  padding: 0.82rem 1.6rem;
+  border-radius: 8px;
   border: 0;
   font-family: var(--body);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
@@ -236,18 +298,9 @@ button:focus-visible {
 }
 
 .ts-button--dark:hover {
-  background: var(--accent);
-}
-
-.ts-button--outline {
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-
-.ts-button--outline:hover {
-  background: var(--ink);
-  color: var(--ink-on-dark);
+  background: var(--terracotta);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .ts-button--light {
@@ -257,80 +310,117 @@ button:focus-visible {
 
 .ts-button--light:hover {
   background: #ffffff;
-  box-shadow: inset 0 0 0 1.5px #ffffff;
+  transform: translateY(-2px);
 }
 
 .ts-button:active {
   transform: scale(0.985);
 }
 
-/* Bantuan untuk Warga — right below hero */
+/* Section 2: Bantuan untuk Warga (contrasting light & deep-forest cards) */
 .help {
+  background: var(--paper-deep);
   border-top: 1px solid var(--line);
-  background: var(--paper);
-  padding: clamp(3.5rem, 6.5vw, 5.5rem) var(--side);
+  padding: clamp(3.75rem, 7vw, 6rem) var(--side);
 }
 
-.help__inner {
-  max-width: 1400px;
-  margin-inline: auto;
+.help__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .section-heading {
   font-family: var(--display);
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.1;
-  margin: 0 0 clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.08;
+  margin: 0;
   color: var(--ink);
+}
+
+.help__sub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 40ch;
 }
 
 .help-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.4vw, 2rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: stretch;
 }
 
 .help-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: 12px;
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 2.25rem;
   min-width: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.help-card:hover {
+  transform: translateY(-4px);
+}
+
+.help-card--light {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--terracotta);
+}
+
+.help-card--forest {
+  background: var(--forest);
+  color: var(--ink-on-dark);
+  border: 1px solid #26382d;
 }
 
 .help-card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .help-card__label {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--accent);
+  color: var(--amber-on-dark);
 }
 
 .help-card__body h3 {
   font-family: var(--display);
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
-  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0;
-  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.help-card--light .help-card__body p,
+.help-card--light .help-card__list {
+  color: var(--ink-soft);
+}
+
+.help-card--forest .help-card__body p {
+  color: var(--ink-on-dark-soft);
 }
 
 .help-card__body p {
   font-size: 1rem;
   line-height: 1.65;
-  color: var(--ink-soft);
   margin: 0;
   max-width: 48ch;
 }
@@ -341,10 +431,9 @@ button:focus-visible {
   padding-left: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--ink-soft);
 }
 
 .help-card__action {
@@ -352,91 +441,104 @@ button:focus-visible {
   align-items: center;
 }
 
-/* Taste Skill Asymmetric Print Flow */
-.ts-flow-band {
-  border-top: 1px solid var(--line);
-  padding: clamp(4rem, 8vw, 7.5rem) var(--side);
+/* Section 3: Full-Bleed Terracotta Manifesto Band (Dramatic Scale & Color Shift) */
+.manifesto-band {
+  background: var(--terracotta);
+  color: #ffffff;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--side);
 }
 
-.ts-flow-band--tinted {
-  background: var(--surface-tint);
-}
-
-.ts-flow {
-  max-width: 1400px;
-  margin-inline: auto;
-}
-
-.piece-2 {
+.manifesto-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
 }
 
-.piece-2 .heading {
-  grid-column: 2 / 6;
+.manifesto-title {
+  margin: 0;
   font-family: var(--display);
-  font-size: clamp(2rem, 4.2vw, 3.75rem);
-  font-weight: 700;
+  font-size: clamp(2.15rem, 4.6vw, 4.25rem);
+  font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.08;
+  line-height: 1.05;
   text-wrap: balance;
-  margin: 0;
-  color: var(--ink);
+  color: #ffffff;
 }
 
-.piece-2 .context {
-  grid-column: 2 / 5;
+.manifesto-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.manifesto-copy p {
+  margin: 0;
   font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
-  line-height: 1.7;
+  line-height: 1.68;
+  color: #f6f3eb;
+  max-width: 44ch;
+}
+
+/* Section 4: Interactive Broadside Editorial Index */
+.focus-band {
+  background: var(--paper);
+  padding: clamp(4.25rem, 8vw, 7rem) var(--side);
+}
+
+.focus-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.focus-sub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ink-soft);
-  margin: 0;
-  max-inline-size: 50ch;
-}
-
-/* Piece 6: Editorial Index (replaces card trio) */
-.piece-6 {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.piece-6 .heading {
-  grid-column: 1 / 4;
-  font-family: var(--display);
-  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  text-wrap: balance;
-  margin: 0;
-  color: var(--ink);
-}
-
-.piece-6 .records {
-  grid-column: 1 / 7;
+  max-width: 38ch;
 }
 
 .focus-index {
   margin: 0;
-  border-top: 1px solid #c9c4b7;
+  border-top: 1px solid var(--ink);
 }
 
 .focus-index__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 1.5rem 3rem;
-  padding: clamp(1.5rem, 2.8vw, 2.25rem) 0;
-  border-bottom: 1px solid #c9c4b7;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 1rem 3rem;
+  padding: clamp(1.65rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  transition: background-color 200ms ease, padding-left 200ms ease;
+}
+
+.focus-index__row:hover {
+  background: var(--paper-deep);
+}
+
+.focus-index__term {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.focus-index__tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--terracotta);
 }
 
 .focus-index__row dt {
   font-family: var(--display);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -445,44 +547,53 @@ button:focus-visible {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--ink-soft);
-  max-width: 54ch;
+  max-width: 52ch;
 }
 
-/* Piece 8: Collaboration Band */
+/* Section 5: Collaboration Climax */
 .collab-band {
   background: var(--ink);
   color: var(--ink-on-dark);
   padding: clamp(4.5rem, 8.5vw, 7.5rem) var(--side);
+  overflow: hidden;
 }
 
-.piece-8 {
+.collab-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto;
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
 }
 
-.collab-copy .heading {
-  font-family: var(--display);
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
-  text-wrap: balance;
+.collab-title {
   margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
   color: var(--ink-on-dark);
 }
 
-.collab-copy .context {
-  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+.collab-text {
+  margin: 0 0 2rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.22rem);
   line-height: 1.65;
   color: var(--ink-on-dark-soft);
-  margin: 0;
   max-width: 46ch;
 }
 
-.piece-8 .action {
-  justify-self: end;
+.collab-emblem {
+  opacity: 0.16;
+  user-select: none;
+  pointer-events: none;
+}
+
+.collab-emblem img {
+  width: clamp(140px, 16vw, 230px);
+  height: auto;
+  display: block;
 }
 
 /* Footer */
@@ -493,8 +604,6 @@ button:focus-visible {
 }
 
 .site-footer__inner {
-  max-width: 1400px;
-  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -509,8 +618,8 @@ button:focus-visible {
 }
 
 .site-footer__brand img {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
@@ -519,8 +628,8 @@ button:focus-visible {
 .site-footer__brand strong {
   display: block;
   font-family: var(--display);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--ink);
 }
 
@@ -540,35 +649,30 @@ button:focus-visible {
 
 .site-footer__meta a {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .site-footer__meta a:hover {
-  color: var(--accent);
+  color: var(--terracotta);
 }
 
-/* Tablet breakpoint */
+/* Tablet */
 @media (max-width: 960px) {
-  .piece-2 .heading,
-  .piece-2 .context {
-    grid-column: 1 / 7;
-  }
-
-  .piece-6 .heading {
-    grid-column: 1 / 7;
-  }
-
-  .piece-8 {
+  .manifesto-grid {
     grid-template-columns: 1fr;
-    align-items: start;
+    gap: 1.75rem;
   }
 
-  .piece-8 .action {
-    justify-self: start;
+  .collab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collab-emblem {
+    display: none;
   }
 }
 
-/* Mobile breakpoint */
+/* Mobile */
 @media (max-width: 760px) {
   .menu-bar {
     height: 68px;
@@ -601,7 +705,7 @@ button:focus-visible {
     top: 68px;
     left: 0;
     right: 0;
-    z-index: 22;
+    z-index: 32;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     padding: 12px 20px 20px;
@@ -612,7 +716,7 @@ button:focus-visible {
     align-items: center;
     min-height: 46px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     border-bottom: 1px solid var(--line);
   }
@@ -625,49 +729,45 @@ button:focus-visible {
     display: block;
     position: fixed;
     inset: 68px 0 0;
-    z-index: 19;
-    background: rgba(20, 20, 19, 0.22);
+    z-index: 29;
+    background: rgba(17, 17, 16, 0.28);
     border: 0;
   }
 
-  .ts-stencil {
-    padding: 2rem 20px 3rem;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    grid-template-areas:
-      "work"
-      "title"
-      "context"
-      "action";
-    gap: 1.5rem;
+  .hero-broadside {
+    padding: 1.75rem 20px 3rem;
   }
 
-  .stencil-plate {
-    max-width: 280px;
+  .hero-broadside__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-poster {
+    order: -1;
+    max-width: 100%;
+    justify-self: stretch;
+  }
+
+  .hero-poster__stage {
+    aspect-ratio: 16 / 10;
     padding: 1.75rem;
   }
 
-  .ts-stencil > .title {
-    font-size: clamp(1.65rem, 7.6vw, 2.5rem);
-    text-align: center;
-    justify-self: center;
+  .hero-poster__mark {
+    max-height: 170px;
   }
 
-  .ts-stencil > .context {
-    text-align: center;
-    justify-self: center;
+  .hero-title {
+    font-size: clamp(2rem, 9.2vw, 2.75rem);
   }
 
-  .ts-stencil > .action {
-    justify-self: center;
+  .hero-actions {
     width: 100%;
-    display: flex;
-    justify-content: center;
   }
 
-  .ts-stencil > .action .ts-button {
+  .hero-actions .ts-button {
     width: 100%;
-    max-width: 320px;
   }
 
   .help {
@@ -676,7 +776,7 @@ button:focus-visible {
 
   .help-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.15rem;
   }
 
   .help-card {
@@ -688,22 +788,25 @@ button:focus-visible {
     width: 100%;
   }
 
-  .ts-flow-band {
+  .manifesto-band {
+    padding: 3.5rem 20px;
+  }
+
+  .focus-band {
     padding: 3.25rem 20px;
   }
 
   .focus-index__row {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 1.35rem 0;
+    gap: 0.65rem;
+    padding: 1.4rem 0;
   }
 
   .collab-band {
-    padding: 3.5rem 20px;
+    padding: 3.75rem 20px;
   }
 
-  .piece-8 .action,
-  .piece-8 .ts-button {
+  .collab-action .ts-button {
     width: 100%;
   }
 
@@ -718,6 +821,12 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Header } from './components/Header';
 import { WhatsAppLink } from './components/WhatsAppLink';
 import { pamfletWhatsappUrl, umkmWhatsappUrl } from './config';
@@ -5,45 +6,56 @@ import { pamfletWhatsappUrl, umkmWhatsappUrl } from './config';
 const focusAreas = [
   {
     title: 'Cerita lokal',
+    tag: 'Dokumentasi',
     description: 'Mengabadikan cerita dan kehidupan masyarakat melalui dokumentasi visual.',
   },
   {
     title: 'Sejarah dan budaya',
+    tag: 'Identitas',
     description: 'Mengeksplorasi sejarah, tradisi, dan identitas lokal yang membentuk kita.',
   },
   {
     title: 'Potensi desa',
+    tag: 'Kreativitas',
     description: 'Mengangkat kreativitas, kegiatan, dan potensi Desa Rengasbandung.',
   },
 ];
 
 function Hero() {
   return (
-    <section className="ts-stencil" id="top" aria-labelledby="hero-title">
-      <h1 className="title" id="hero-title">
-        Cerita lokal.<br />
-        Perspektif anak muda.
-      </h1>
-
-      <div className="work">
-        <div className="stencil-plate" aria-label="Monogram resmi Pemuda Rengasbandung">
-          <img
-            className="stencil-plate__mark"
-            src="/logo-pr.png"
-            alt="Logo Pemuda Rengasbandung"
-            width={420}
-            height={420}
-            fetchPriority="high"
-          />
+    <section className="hero-broadside" id="top" aria-labelledby="hero-title">
+      <div className="hero-broadside__grid">
+        <div className="hero-broadside__copy">
+          <p className="hero-place">Desa Rengasbandung, Jatibarang, Brebes</p>
+          <h1 className="hero-title" id="hero-title">
+            Cerita lokal.<br />
+            Perspektif <span>anak muda.</span>
+          </h1>
+          <p className="hero-lead">
+            Media independen anak muda yang mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi Desa Rengasbandung.
+          </p>
+          <div className="hero-actions">
+            <WhatsAppLink variant="dark">Ajak kami berkolaborasi</WhatsAppLink>
+            <a className="hero-secondary" href="#bantuan">Lihat bantuan warga</a>
+          </div>
         </div>
-      </div>
 
-      <p className="context">
-        Media independen anak muda di Desa Rengasbandung, Jatibarang, Brebes. Kami mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi desa.
-      </p>
-
-      <div className="action">
-        <WhatsAppLink variant="dark">Ajak kami berkolaborasi</WhatsAppLink>
+        <div className="hero-poster" aria-label="Monogram resmi Pemuda Rengasbandung">
+          <div className="hero-poster__stage">
+            <img
+              className="hero-poster__mark"
+              src="/logo-pr-white.png"
+              alt="Logo Pemuda Rengasbandung"
+              width={400}
+              height={608}
+              fetchPriority="high"
+            />
+          </div>
+          <div className="hero-poster__bar">
+            <span>Media Independen Lokal</span>
+            <span>Jawa Tengah</span>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -51,11 +63,17 @@ function Hero() {
 
 function WargaHelp() {
   return (
-    <section className="help" id="bantuan" aria-labelledby="help-title">
-      <div className="help__inner">
-        <h2 className="section-heading" id="help-title">Bantuan untuk Warga</h2>
+    <section className="help" id="bantuan" aria-labelledby="help-title" data-reveal>
+      <div className="section-container">
+        <div className="help__head">
+          <h2 className="section-heading" id="help-title">Bantuan untuk Warga</h2>
+          <p className="help__sub">
+            Layanan langsung dari tim Pemuda Rengasbandung untuk membantu usaha dan jualan warga sekitar.
+          </p>
+        </div>
+
         <div className="help-grid">
-          <article className="help-card">
+          <article className="help-card help-card--light">
             <div className="help-card__body">
               <h3>PEMUDA RENGASBANDUNG Bantu UMKM</h3>
               <p>Punya usaha? Biar kami bantu kenalkan. Kirimkan lewat DM:</p>
@@ -66,13 +84,13 @@ function WargaHelp() {
               </ul>
             </div>
             <div className="help-card__action">
-              <WhatsAppLink href={umkmWhatsappUrl} variant="outline">
+              <WhatsAppLink href={umkmWhatsappUrl} variant="dark">
                 Kirim Data Usaha
               </WhatsAppLink>
             </div>
           </article>
 
-          <article className="help-card">
+          <article className="help-card help-card--forest">
             <div className="help-card__body">
               <span className="help-card__label">Khusus Warga Rengasbandung</span>
               <h3>PEMUDA RENGASBANDUNG Bantu Edit Pamflet Jualan</h3>
@@ -82,7 +100,7 @@ function WargaHelp() {
               </p>
             </div>
             <div className="help-card__action">
-              <WhatsAppLink href={pamfletWhatsappUrl} variant="outline">
+              <WhatsAppLink href={pamfletWhatsappUrl} variant="light">
                 Kirim Detail Jualan
               </WhatsAppLink>
             </div>
@@ -95,14 +113,17 @@ function WargaHelp() {
 
 function About() {
   return (
-    <section className="ts-flow-band" id="tentang" aria-labelledby="about-title">
-      <div className="ts-flow">
-        <div className="piece-2">
-          <h2 className="heading" id="about-title">
-            Setiap tempat punya cerita yang layak didengar.
-          </h2>
-          <p className="context">
-            PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung. Kami melihat lebih dekat, mendengar lebih banyak, dan mengabadikan hal-hal yang berarti bagi kehidupan desa.
+    <section className="manifesto-band" id="tentang" aria-labelledby="about-title" data-reveal>
+      <div className="section-container manifesto-grid">
+        <h2 className="manifesto-title" id="about-title">
+          Setiap tempat punya cerita yang layak didengar.
+        </h2>
+        <div className="manifesto-copy">
+          <p>
+            PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung.
+          </p>
+          <p>
+            Kami melihat lebih dekat, mendengar lebih banyak, dan mengabadikan hal-hal yang berarti bagi kehidupan desa.
           </p>
         </div>
       </div>
@@ -112,23 +133,28 @@ function About() {
 
 function Focus() {
   return (
-    <section className="ts-flow-band ts-flow-band--tinted" id="fokus" aria-labelledby="focus-title">
-      <div className="ts-flow">
-        <div className="piece-6">
-          <h2 className="heading" id="focus-title">
+    <section className="focus-band" id="fokus" aria-labelledby="focus-title" data-reveal>
+      <div className="section-container">
+        <div className="focus-head">
+          <h2 className="section-heading" id="focus-title">
             Berangkat dari yang ada di sekitar.
           </h2>
-          <div className="records">
-            <dl className="focus-index">
-              {focusAreas.map((item) => (
-                <div className="focus-index__row" key={item.title}>
-                  <dt>{item.title}</dt>
-                  <dd>{item.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <p className="focus-sub">
+            Tiga ruang utama yang terus kami dokumentasikan dari kehidupan desa.
+          </p>
         </div>
+
+        <dl className="focus-index">
+          {focusAreas.map((item) => (
+            <div className="focus-index__row" key={item.title}>
+              <div className="focus-index__term">
+                <span className="focus-index__tag">{item.tag}</span>
+                <dt>{item.title}</dt>
+              </div>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -136,20 +162,22 @@ function Focus() {
 
 function Collaboration() {
   return (
-    <section className="collab-band" id="kolaborasi" aria-labelledby="collab-title">
-      <div className="ts-flow">
-        <div className="piece-8">
-          <div className="collab-copy">
-            <h2 className="heading" id="collab-title">
-              Punya sesuatu untuk diceritakan?
-            </h2>
-            <p className="context">
-              Kami terbuka untuk bertukar ide dan berkolaborasi dalam proyek yang membawa cerita serta potensi lokal lebih jauh.
-            </p>
-          </div>
-          <div className="action">
+    <section className="collab-band" id="kolaborasi" aria-labelledby="collab-title" data-reveal>
+      <div className="section-container collab-grid">
+        <div className="collab-copy">
+          <h2 className="collab-title" id="collab-title">
+            Punya sesuatu untuk diceritakan?
+          </h2>
+          <p className="collab-text">
+            Kami terbuka untuk bertukar ide dan berkolaborasi dalam proyek yang membawa cerita serta potensi lokal lebih jauh.
+          </p>
+          <div className="collab-action">
             <WhatsAppLink variant="light">Mulai kolaborasi</WhatsAppLink>
           </div>
+        </div>
+
+        <div className="collab-emblem" aria-hidden="true">
+          <img src="/logo-pr-white.png" alt="" width={260} height={395} />
         </div>
       </div>
     </section>
@@ -159,9 +187,9 @@ function Collaboration() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__inner">
+      <div className="section-container site-footer__inner">
         <div className="site-footer__brand">
-          <img src="/logo-pr.png" alt="" width={32} height={32} />
+          <img src="/logo-pr.png" alt="" width={34} height={34} />
           <div>
             <strong>Pemuda Rengasbandung</strong>
             <p>Desa Rengasbandung, Kec. Jatibarang, Kabupaten Brebes, Jawa Tengah</p>
@@ -177,6 +205,27 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Header />
