@@ -1,28 +1,7 @@
 @import "tailwindcss";
 
-/* SanzCloud Deep-Navy Dark Theme Tokens (from pemudarengasbandung.vercel.app) */
-:root {
-  --bg-dark: #081120;
-  --bg-card: #0d1b33;
-  --bg-card-secondary: #12244a;
-  --bg-pill: #102347;
-  --border-dark: #1e3a5f;
-  --border-solid: #2a4b7a;
-  --border-focus: #2563eb;
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #60a5fa;
-  --color-dana: #118eea;
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --card-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
-  --font-main: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-}
-
 /* SanzCloud Ice-Blue Light Theme Tokens (default, matching pemudarengasbandung.vercel.app) */
-body.light-mode {
+:root {
   --bg-dark: #f4f8ff;
   --bg-card: #ffffff;
   --bg-card-secondary: #eaf1ff;
@@ -30,11 +9,32 @@ body.light-mode {
   --border-dark: #dce7f8;
   --border-solid: #c7d8f5;
   --border-focus: #2563eb;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #2563eb;
+  --color-dana: #118eea;
   --text-primary: #09090b;
   --text-secondary: #334155;
   --text-muted: #475569;
-  --color-primary-light: #2563eb;
   --card-shadow: 0 10px 30px -4px rgba(37, 99, 235, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --font-main: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* SanzCloud Deep-Navy Dark Theme Tokens */
+body.dark-mode {
+  --bg-dark: #081120;
+  --bg-card: #0d1b33;
+  --bg-card-secondary: #12244a;
+  --bg-pill: #102347;
+  --border-dark: #1e3a5f;
+  --border-solid: #2a4b7a;
+  --border-focus: #2563eb;
+  --color-primary-light: #60a5fa;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --card-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -66,17 +66,17 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(30, 58, 95, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(30, 58, 95, 0.15) 1px, transparent 1px);
+    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
   pointer-events: none;
   z-index: 0;
 }
 
-body.light-mode::before {
+body.dark-mode::before {
   background-image:
-    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(30, 58, 95, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.15) 1px, transparent 1px);
 }
 
 #root {
@@ -285,7 +285,7 @@ button:focus-visible {
 }
 
 .spec-chip {
-  background: var(--bg-pill);
+  background: #ffffff;
   border: 1px solid var(--border-dark);
   color: var(--text-secondary);
   border-radius: 999px;
@@ -297,8 +297,8 @@ button:focus-visible {
   gap: 6px;
 }
 
-body.light-mode .spec-chip {
-  background: #ffffff;
+body.dark-mode .spec-chip {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .hero-cta-row {
@@ -692,7 +692,7 @@ body.light-mode .spec-chip {
   color: #dc2626;
 }
 
-body:not(.light-mode) .form-error {
+body.dark-mode .form-error {
   color: #fca5a5;
 }
 

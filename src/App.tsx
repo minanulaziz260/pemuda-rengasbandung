@@ -238,7 +238,7 @@ export default function App() {
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    document.body.classList.toggle('light-mode', theme === 'light');
+    document.body.classList.toggle('dark-mode', theme === 'dark');
     window.localStorage.setItem('pr-theme', theme);
   }, [theme]);
 
