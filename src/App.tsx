@@ -1,7 +1,9 @@
+import { ChevronRight, MapPin, Sparkles, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { HelpFormModal, type HelpFormType } from './components/HelpFormModal';
 import { WhatsAppLink } from './components/WhatsAppLink';
+import { whatsappUrl } from './config';
 
 const focusAreas = [
   {
@@ -23,40 +25,54 @@ const focusAreas = [
 
 function Hero() {
   return (
-    <section className="hero-editorial" id="top" aria-labelledby="hero-title">
-      <div className="section-container hero-editorial__grid">
-        <div className="hero-editorial__copy">
-          <h1 className="hero-title" id="hero-title">
-            Cerita lokal.<br />
-            Perspektif <em>anak muda.</em>
-          </h1>
-          <p className="hero-lead">
-            Media independen anak muda di Desa Rengasbandung, Jatibarang, Brebes. Kami mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi desa.
-          </p>
-          <div className="hero-actions">
-            <WhatsAppLink variant="dark">Ajak kami berkolaborasi</WhatsAppLink>
-            <a className="hero-secondary" href="#bantuan">Bantuan untuk warga</a>
-          </div>
-        </div>
+    <section className="hero-section" id="top" aria-labelledby="hero-title">
+      <div className="site-shell">
+        <div className="profile-card">
+          <div className="card-accent-bar" aria-hidden="true" />
 
-        <figure className="hero-plate" aria-label="Monogram resmi Pemuda Rengasbandung">
-          <div className="hero-plate__frame">
-            <div className="hero-plate__inner">
+          <div className="avatar-wrapper">
+            <div className="avatar-ring">
               <img
-                className="hero-plate__mark"
-                src="/logo-pr-white.png"
+                className="avatar-img"
+                src="/logo-pr.png"
                 alt="Logo Pemuda Rengasbandung"
-                width={400}
-                height={608}
+                width={92}
+                height={92}
                 fetchPriority="high"
               />
             </div>
           </div>
-          <figcaption className="hero-plate__caption">
-            <span>Desa Rengasbandung, Jatibarang, Brebes</span>
-            <span>Media Independen Lokal</span>
-          </figcaption>
-        </figure>
+
+          <h1 className="profile-name" id="hero-title">
+            PEMUDA RENGASBANDUNG
+          </h1>
+          <p className="profile-tagline">Cerita lokal. Perspektif anak muda.</p>
+          <p className="profile-bio">
+            Media independen anak muda di Desa Rengasbandung, Jatibarang, Brebes. Kami mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi desa.
+          </p>
+
+          <div className="spec-chips-row">
+            <span className="spec-chip">
+              <MapPin size={13} aria-hidden="true" />
+              Rengasbandung, Brebes
+            </span>
+            <span className="spec-chip">
+              <Sparkles size={13} aria-hidden="true" />
+              Media Independen
+            </span>
+            <span className="spec-chip">
+              <Users size={13} aria-hidden="true" />
+              Open Collaboration
+            </span>
+          </div>
+
+          <div className="hero-cta-row">
+            <WhatsAppLink variant="primary">Ajak kami berkolaborasi</WhatsAppLink>
+            <a className="ui-btn ui-btn--secondary" href="#bantuan">
+              Bantuan untuk Warga
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -64,17 +80,18 @@ function Hero() {
 
 function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: HTMLButtonElement) => void }) {
   return (
-    <section className="help" id="bantuan" aria-labelledby="help-title" data-reveal>
-      <div className="section-container">
-        <div className="help__head">
-          <h2 className="section-heading" id="help-title">Bantuan untuk Warga</h2>
-          <p className="help__sub">
-            Ruang dukungan langsung dari tim Pemuda Rengasbandung untuk membantu usaha dan jualan warga sekitar.
+    <section className="content-section" id="bantuan" aria-labelledby="help-title">
+      <div className="site-shell">
+        <div className="section-head">
+          <h2 className="section-title" id="help-title">Bantuan untuk Warga</h2>
+          <p className="section-subtitle">
+            Kirimkan detail usaha atau jualanmu langsung ke tim Pemuda Rengasbandung.
           </p>
         </div>
 
         <div className="help-grid">
-          <article className="help-card help-card--light">
+          <article className="surface-card">
+            <div className="card-accent-bar" aria-hidden="true" />
             <div className="help-card__body">
               <h3>PEMUDA RENGASBANDUNG Bantu UMKM</h3>
               <p>Punya usaha? Biar kami bantu kenalkan. Kirimkan lewat DM:</p>
@@ -87,7 +104,7 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
             <div className="help-card__action">
               <button
                 type="button"
-                className="ts-button ts-button--dark"
+                className="ui-btn ui-btn--primary"
                 onClick={(e) => onOpenForm('umkm', e.currentTarget)}
               >
                 Kirim Data Usaha
@@ -95,7 +112,8 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
             </div>
           </article>
 
-          <article className="help-card help-card--obsidian">
+          <article className="surface-card">
+            <div className="card-accent-bar" aria-hidden="true" />
             <div className="help-card__body">
               <span className="help-card__label">Khusus Warga Rengasbandung</span>
               <h3>PEMUDA RENGASBANDUNG Bantu Edit Pamflet Jualan</h3>
@@ -107,7 +125,7 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
             <div className="help-card__action">
               <button
                 type="button"
-                className="ts-button ts-button--light"
+                className="ui-btn ui-btn--primary"
                 onClick={(e) => onOpenForm('pamflet', e.currentTarget)}
               >
                 Kirim Detail Jualan
@@ -122,18 +140,14 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
 
 function About() {
   return (
-    <section className="essay-band" id="tentang" aria-labelledby="about-title" data-reveal>
-      <div className="section-container essay-inner">
-        <h2 className="essay-quote" id="about-title">
-          Setiap tempat punya cerita yang <em>layak didengar.</em>
-        </h2>
-        <div className="essay-rule" aria-hidden="true" />
-        <div className="essay-columns">
-          <p>
-            PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung.
-          </p>
-          <p>
-            Kami melihat lebih dekat, mendengar lebih banyak, dan mengabadikan hal-hal yang berarti bagi kehidupan desa.
+    <section className="content-section" id="tentang" aria-labelledby="about-title">
+      <div className="site-shell">
+        <div className="surface-card about-card">
+          <h2 className="section-title" id="about-title">
+            Setiap tempat punya cerita yang layak didengar.
+          </h2>
+          <p className="about-text">
+            PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung. Kami melihat lebih dekat, mendengar lebih banyak, dan mengabadikan hal-hal yang berarti bagi kehidupan desa.
           </p>
         </div>
       </div>
@@ -143,28 +157,26 @@ function About() {
 
 function Focus() {
   return (
-    <section className="focus-band" id="fokus" aria-labelledby="focus-title" data-reveal>
-      <div className="section-container focus-spread">
-        <div className="focus-head">
-          <h2 className="section-heading" id="focus-title">
-            Berangkat dari yang ada di <em>sekitar.</em>
-          </h2>
-          <p className="focus-sub">
+    <section className="content-section" id="fokus" aria-labelledby="focus-title">
+      <div className="site-shell">
+        <div className="section-head">
+          <h2 className="section-title" id="focus-title">Berangkat dari yang ada di sekitar.</h2>
+          <p className="section-subtitle">
             Tiga ruang utama yang terus kami dokumentasikan dari kehidupan masyarakat desa.
           </p>
         </div>
 
-        <dl className="focus-index">
+        <div className="focus-list">
           {focusAreas.map((item) => (
-            <div className="focus-index__row" key={item.title}>
-              <div className="focus-index__term">
-                <span className="focus-index__tag">{item.tag}</span>
-                <dt>{item.title}</dt>
+            <article className="link-item focus-item" key={item.title}>
+              <div className="focus-item__main">
+                <span className="focus-item__tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
-              <dd>{item.description}</dd>
-            </div>
+            </article>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
@@ -172,22 +184,33 @@ function Focus() {
 
 function Collaboration() {
   return (
-    <section className="collab-band" id="kolaborasi" aria-labelledby="collab-title" data-reveal>
-      <div className="section-container collab-grid">
-        <div className="collab-copy">
-          <h2 className="collab-title" id="collab-title">
-            Punya sesuatu untuk <em>diceritakan?</em>
-          </h2>
-          <p className="collab-text">
-            Kami terbuka untuk bertukar ide dan berkolaborasi dalam proyek yang membawa cerita serta potensi lokal lebih jauh.
-          </p>
-          <div className="collab-action">
-            <WhatsAppLink variant="light">Mulai kolaborasi</WhatsAppLink>
+    <section className="content-section" id="kolaborasi" aria-labelledby="collab-title">
+      <div className="site-shell">
+        <div className="surface-card collab-card">
+          <div className="card-accent-bar" aria-hidden="true" />
+          <div className="collab-card__body">
+            <h2 className="section-title" id="collab-title">
+              Punya sesuatu untuk diceritakan?
+            </h2>
+            <p className="section-subtitle">
+              Kami terbuka untuk bertukar ide dan berkolaborasi dalam proyek yang membawa cerita serta potensi lokal lebih jauh.
+            </p>
           </div>
-        </div>
-
-        <div className="collab-emblem" aria-hidden="true">
-          <img src="/logo-pr-white.png" alt="" width={240} height={365} />
+          <div className="collab-card__actions">
+            <WhatsAppLink variant="primary">Mulai kolaborasi</WhatsAppLink>
+            <a
+              className="link-item link-item--compact"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div>
+                <strong>WhatsApp Admin</strong>
+                <span className="mono-text">0831-3693-7804</span>
+              </div>
+              <ChevronRight size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -197,26 +220,27 @@ function Collaboration() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="section-container site-footer__inner">
-        <div className="site-footer__brand">
-          <img src="/logo-pr.png" alt="" width={32} height={32} />
-          <div>
-            <strong>Pemuda Rengasbandung</strong>
-            <p>Desa Rengasbandung, Kec. Jatibarang, Kabupaten Brebes, Jawa Tengah</p>
-          </div>
-        </div>
-        <div className="site-footer__meta">
-          <span>© {new Date().getFullYear()} Pemuda Rengasbandung</span>
-          <a href="#top">Kembali ke atas</a>
-        </div>
+      <div className="site-shell site-footer__inner">
+        <span>© {new Date().getFullYear()} Pemuda Rengasbandung · Desa Rengasbandung, Kec. Jatibarang, Brebes</span>
+        <a href="#top">Kembali ke atas</a>
       </div>
     </footer>
   );
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return window.localStorage.getItem('pr-theme') === 'dark' ? 'dark' : 'light';
+  });
+
   const [activeForm, setActiveForm] = useState<HelpFormType | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    document.body.classList.toggle('light-mode', theme === 'light');
+    window.localStorage.setItem('pr-theme', theme);
+  }, [theme]);
 
   function openForm(type: HelpFormType, trigger: HTMLButtonElement) {
     lastTriggerRef.current = trigger;
@@ -228,30 +252,12 @@ export default function App() {
     window.setTimeout(() => lastTriggerRef.current?.focus(), 20);
   }
 
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach((n) => n.classList.add('is-visible'));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    nodes.forEach((n) => observer.observe(n));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
-      <Header />
+      <Header
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+      />
       <main>
         <Hero />
         <WargaHelp onOpenForm={openForm} />

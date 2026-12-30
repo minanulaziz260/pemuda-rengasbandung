@@ -1,54 +1,44 @@
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
-export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+type HeaderProps = {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+};
 
+export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
-    <header className="site-header">
-      <nav className="menu-bar" aria-label="Navigasi utama">
-        <div className="menu-group menu-group--left">
-          <a href="#bantuan">Bantuan</a>
-          <a href="#tentang">Tentang</a>
-        </div>
-
-        <a className="brand-center" href="#top" rel="home" aria-label="Pemuda Rengasbandung, kembali ke atas">
-          <img className="brand-center__logo" src="/logo-pr.png" alt="" width={36} height={36} />
-          <span className="brand-center__name">Pemuda Rengasbandung</span>
+    <header className="top-bar-wrap">
+      <div className="site-shell top-bar">
+        <a className="status-pill" href="#top" rel="home">
+          #PEMUDARENGASBANDUNG
         </a>
 
-        <div className="menu-group menu-group--right">
+        <nav className="top-nav" aria-label="Navigasi utama">
+          <a href="#bantuan">Bantuan</a>
+          <a href="#tentang">Tentang</a>
           <a href="#fokus">Fokus</a>
           <a href="#kolaborasi">Kolaborasi</a>
-        </div>
+        </nav>
 
         <button
-          className="menu-toggle"
           type="button"
-          aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
+          className="theme-toggle-btn"
+          onClick={onToggleTheme}
+          aria-label={theme === 'light' ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'}
         >
-          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {theme === 'light' ? (
+            <>
+              <Moon size={14} aria-hidden="true" />
+              <span>Gelap</span>
+            </>
+          ) : (
+            <>
+              <Sun size={14} aria-hidden="true" />
+              <span>Terang</span>
+            </>
+          )}
         </button>
-      </nav>
-
-      {menuOpen && (
-        <>
-          <div className="mobile-drawer" role="region" aria-label="Menu navigasi">
-            <a href="#bantuan" onClick={() => setMenuOpen(false)}>Bantuan</a>
-            <a href="#tentang" onClick={() => setMenuOpen(false)}>Tentang</a>
-            <a href="#fokus" onClick={() => setMenuOpen(false)}>Fokus</a>
-            <a href="#kolaborasi" onClick={() => setMenuOpen(false)}>Kolaborasi</a>
-          </div>
-          <button
-            className="menu-scrim"
-            type="button"
-            aria-label="Tutup menu"
-            onClick={() => setMenuOpen(false)}
-          />
-        </>
-      )}
+      </div>
     </header>
   );
 }

@@ -3,19 +3,19 @@ import { whatsappUrl } from '../config';
 type WhatsAppLinkProps = {
   children: string;
   href?: string;
-  variant?: 'dark' | 'light' | 'outline';
+  variant?: 'primary' | 'secondary';
   className?: string;
 };
 
 export function WhatsAppLink({
   children,
   href = whatsappUrl,
-  variant = 'dark',
+  variant = 'primary',
   className = '',
 }: WhatsAppLinkProps) {
   return (
     <a
-      className={`ts-button ts-button--${variant} ${className}`.trim()}
+      className={`ui-btn ui-btn--${variant} ${className}`.trim()}
       href={href}
       target="_blank"
       rel="noopener noreferrer"

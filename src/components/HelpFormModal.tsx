@@ -288,7 +288,7 @@ export function HelpFormModal({ type, onClose }: HelpFormModalProps) {
           </p>
 
           <div className="modal-actions">
-            <button type="submit" className="ts-button ts-button--dark">
+            <button type="submit" className="ui-btn ui-btn--primary">
               Kirim via WhatsApp
             </button>
             <a
