@@ -1,9 +1,14 @@
-import { ChevronRight, MapPin, Sparkles, Users } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, ChevronRight, Clapperboard, MapPin, MessageCircle, Sparkles, Users } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { HelpFormModal, type HelpFormType } from './components/HelpFormModal';
+import { SupportCard } from './components/SupportCard';
+import { UmkmShowcase } from './components/UmkmShowcase';
 import { WhatsAppLink } from './components/WhatsAppLink';
 import { whatsappUrl } from './config';
+
+const TIKTOK_URL = 'https://www.tiktok.com/@pemudarengasbandung';
+const ADMIN_WA_URL = 'https://wa.me/6283136937804?text=Halo%20Admin%20Pemuda%20Rengasbandung';
 
 const focusAreas = [
   {
@@ -41,6 +46,13 @@ function Hero() {
                 fetchPriority="high"
               />
             </div>
+            <img
+              className="avatar-verified-badge"
+              src="/verified-badge.png"
+              alt="Komunitas Resmi"
+              width={28}
+              height={28}
+            />
           </div>
 
           <h1 className="profile-name" id="hero-title">
@@ -138,32 +150,53 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
   );
 }
 
-function About() {
+function SocialAndWorks() {
   return (
-    <section className="content-section" id="tentang" aria-labelledby="about-title">
-      <div className="site-shell">
-        <div className="surface-card about-card">
-          <h2 className="section-title" id="about-title">
-            Setiap tempat punya cerita yang layak didengar.
-          </h2>
-          <p className="about-text">
-            PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung. Kami melihat lebih dekat, mendengar lebih banyak, dan mengabadikan hal-hal yang berarti bagi kehidupan desa.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Focus() {
-  return (
-    <section className="content-section" id="fokus" aria-labelledby="focus-title">
+    <section className="content-section" id="sosmed" aria-labelledby="sosmed-title">
       <div className="site-shell">
         <div className="section-head">
-          <h2 className="section-title" id="focus-title">Berangkat dari yang ada di sekitar.</h2>
+          <h2 className="section-title" id="sosmed-title">Kanal Resmi & Fokus Karya</h2>
           <p className="section-subtitle">
-            Tiga ruang utama yang terus kami dokumentasikan dari kehidupan masyarakat desa.
+            Ikuti dokumentasi terbaru kami di TikTok atau hubungi admin langsung via WhatsApp.
           </p>
+        </div>
+
+        <div className="social-grid">
+          <a
+            className="link-item social-card"
+            href={TIKTOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="social-card__left">
+              <div className="link-icon-box link-icon-box--tiktok" aria-hidden="true">
+                <Clapperboard size={19} />
+              </div>
+              <div>
+                <strong>TikTok Resmi</strong>
+                <span className="mono-text">@pemudarengasbandung</span>
+              </div>
+            </div>
+            <ChevronRight size={18} aria-hidden="true" />
+          </a>
+
+          <a
+            className="link-item social-card"
+            href={ADMIN_WA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="social-card__left">
+              <div className="link-icon-box link-icon-box--wa" aria-hidden="true">
+                <MessageCircle size={19} />
+              </div>
+              <div>
+                <strong>WhatsApp Admin</strong>
+                <span className="mono-text">0831-3693-7804 (M Aziz)</span>
+              </div>
+            </div>
+            <ChevronRight size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="focus-list">
@@ -235,12 +268,20 @@ export default function App() {
   });
 
   const [activeForm, setActiveForm] = useState<HelpFormType | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.body.classList.toggle('dark-mode', theme === 'dark');
     window.localStorage.setItem('pr-theme', theme);
   }, [theme]);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
+  }, []);
 
   function openForm(type: HelpFormType, trigger: HTMLButtonElement) {
     lastTriggerRef.current = trigger;
@@ -261,12 +302,20 @@ export default function App() {
       <main>
         <Hero />
         <WargaHelp onOpenForm={openForm} />
-        <About />
-        <Focus />
+        <UmkmShowcase onOpenForm={openForm} />
+        <SupportCard onToast={showToast} />
+        <SocialAndWorks />
         <Collaboration />
       </main>
       <Footer />
       <HelpFormModal type={activeForm} onClose={closeForm} />
+
+      {toast && (
+        <div className="toast-container" role="status" aria-live="polite">
+          <CheckCircle2 size={16} aria-hidden="true" />
+          <span>{toast}</span>
+        </div>
+      )}
     </>
   );
 }

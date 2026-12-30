@@ -15,8 +15,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
 
         <nav className="top-nav" aria-label="Navigasi utama">
           <a href="#bantuan">Bantuan</a>
-          <a href="#tentang">Tentang</a>
-          <a href="#fokus">Fokus</a>
+          <a href="#umkm">UMKM</a>
+          <a href="#nyawer">Nyawer</a>
+          <a href="#sosmed">Sosmed</a>
           <a href="#kolaborasi">Kolaborasi</a>
         </nav>
 
