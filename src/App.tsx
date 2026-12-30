@@ -23,39 +23,40 @@ const focusAreas = [
 
 function Hero() {
   return (
-    <section className="hero-broadside" id="top" aria-labelledby="hero-title">
-      <div className="hero-broadside__grid">
-        <div className="hero-broadside__copy">
-          <p className="hero-place">Desa Rengasbandung, Jatibarang, Brebes</p>
+    <section className="hero-editorial" id="top" aria-labelledby="hero-title">
+      <div className="section-container hero-editorial__grid">
+        <div className="hero-editorial__copy">
           <h1 className="hero-title" id="hero-title">
             Cerita lokal.<br />
-            Perspektif <span>anak muda.</span>
+            Perspektif <em>anak muda.</em>
           </h1>
           <p className="hero-lead">
-            Media independen anak muda yang mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi Desa Rengasbandung.
+            Media independen anak muda di Desa Rengasbandung, Jatibarang, Brebes. Kami mendokumentasikan cerita masyarakat, sejarah, budaya, dan potensi desa.
           </p>
           <div className="hero-actions">
             <WhatsAppLink variant="dark">Ajak kami berkolaborasi</WhatsAppLink>
-            <a className="hero-secondary" href="#bantuan">Lihat bantuan warga</a>
+            <a className="hero-secondary" href="#bantuan">Bantuan untuk warga</a>
           </div>
         </div>
 
-        <div className="hero-poster" aria-label="Monogram resmi Pemuda Rengasbandung">
-          <div className="hero-poster__stage">
-            <img
-              className="hero-poster__mark"
-              src="/logo-pr-white.png"
-              alt="Logo Pemuda Rengasbandung"
-              width={400}
-              height={608}
-              fetchPriority="high"
-            />
+        <figure className="hero-plate" aria-label="Monogram resmi Pemuda Rengasbandung">
+          <div className="hero-plate__frame">
+            <div className="hero-plate__inner">
+              <img
+                className="hero-plate__mark"
+                src="/logo-pr-white.png"
+                alt="Logo Pemuda Rengasbandung"
+                width={400}
+                height={608}
+                fetchPriority="high"
+              />
+            </div>
           </div>
-          <div className="hero-poster__bar">
+          <figcaption className="hero-plate__caption">
+            <span>Desa Rengasbandung, Jatibarang, Brebes</span>
             <span>Media Independen Lokal</span>
-            <span>Jawa Tengah</span>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -68,7 +69,7 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
         <div className="help__head">
           <h2 className="section-heading" id="help-title">Bantuan untuk Warga</h2>
           <p className="help__sub">
-            Layanan langsung dari tim Pemuda Rengasbandung untuk membantu usaha dan jualan warga sekitar.
+            Ruang dukungan langsung dari tim Pemuda Rengasbandung untuk membantu usaha dan jualan warga sekitar.
           </p>
         </div>
 
@@ -94,7 +95,7 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
             </div>
           </article>
 
-          <article className="help-card help-card--forest">
+          <article className="help-card help-card--obsidian">
             <div className="help-card__body">
               <span className="help-card__label">Khusus Warga Rengasbandung</span>
               <h3>PEMUDA RENGASBANDUNG Bantu Edit Pamflet Jualan</h3>
@@ -121,12 +122,13 @@ function WargaHelp({ onOpenForm }: { onOpenForm: (type: HelpFormType, trigger: H
 
 function About() {
   return (
-    <section className="manifesto-band" id="tentang" aria-labelledby="about-title" data-reveal>
-      <div className="section-container manifesto-grid">
-        <h2 className="manifesto-title" id="about-title">
-          Setiap tempat punya cerita yang layak didengar.
+    <section className="essay-band" id="tentang" aria-labelledby="about-title" data-reveal>
+      <div className="section-container essay-inner">
+        <h2 className="essay-quote" id="about-title">
+          Setiap tempat punya cerita yang <em>layak didengar.</em>
         </h2>
-        <div className="manifesto-copy">
+        <div className="essay-rule" aria-hidden="true" />
+        <div className="essay-columns">
           <p>
             PEMUDA RENGASBANDUNG hadir sebagai ruang dokumentasi independen dari generasi muda Desa Rengasbandung.
           </p>
@@ -142,13 +144,13 @@ function About() {
 function Focus() {
   return (
     <section className="focus-band" id="fokus" aria-labelledby="focus-title" data-reveal>
-      <div className="section-container">
+      <div className="section-container focus-spread">
         <div className="focus-head">
           <h2 className="section-heading" id="focus-title">
-            Berangkat dari yang ada di sekitar.
+            Berangkat dari yang ada di <em>sekitar.</em>
           </h2>
           <p className="focus-sub">
-            Tiga ruang utama yang terus kami dokumentasikan dari kehidupan desa.
+            Tiga ruang utama yang terus kami dokumentasikan dari kehidupan masyarakat desa.
           </p>
         </div>
 
@@ -174,7 +176,7 @@ function Collaboration() {
       <div className="section-container collab-grid">
         <div className="collab-copy">
           <h2 className="collab-title" id="collab-title">
-            Punya sesuatu untuk diceritakan?
+            Punya sesuatu untuk <em>diceritakan?</em>
           </h2>
           <p className="collab-text">
             Kami terbuka untuk bertukar ide dan berkolaborasi dalam proyek yang membawa cerita serta potensi lokal lebih jauh.
@@ -185,7 +187,7 @@ function Collaboration() {
         </div>
 
         <div className="collab-emblem" aria-hidden="true">
-          <img src="/logo-pr-white.png" alt="" width={260} height={395} />
+          <img src="/logo-pr-white.png" alt="" width={240} height={365} />
         </div>
       </div>
     </section>
@@ -197,7 +199,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="section-container site-footer__inner">
         <div className="site-footer__brand">
-          <img src="/logo-pr.png" alt="" width={34} height={34} />
+          <img src="/logo-pr.png" alt="" width={32} height={32} />
           <div>
             <strong>Pemuda Rengasbandung</strong>
             <p>Desa Rengasbandung, Kec. Jatibarang, Kabupaten Brebes, Jawa Tengah</p>
